@@ -1,0 +1,71 @@
+/* Load Open Sans inside the Ashby iframe */
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap");
+
+/* Core theme vars Ashby respects */
+:root {
+  --fontFamily: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+                Helvetica, Arial, sans-serif;
+
+  /* Use green as the primary so built-ins (e.g., focus, primary buttons) follow it */
+  --colorPrimary900: #00BA7E; /* primary */
+  --colorPrimary600: #05a871; /* hover/active (slightly darker) */
+
+  --widthMaxJobBoard: 980px;
+  --borderRadiusContainer: 12px;
+  --borderRadiusControl: 10px;
+  --borderRadiusButton: 9999px; /* fully rounded buttons */
+  --colorAppBackground: transparent;
+}
+
+/* Ensure type uses Open Sans */
+html, body { font-family: var(--fontFamily); }
+
+/* Headers → Blue */
+.ashby-job-board-heading,
+.ashby-department-heading,
+.ashby-department-heading-level,
+.ashby-job-posting-heading,
+.ashby-job-posting-brief-title,
+.ashby-application-form-section-header-title {
+  color: #0F32BA;
+  letter-spacing: 0;
+}
+
+/* Primary buttons → Green + pill */
+.ashby-application-form-submit-button,
+.ashby-job-board-back-to-all-jobs-button[data-variant="primary"] {
+  background-color: var(--colorPrimary900);
+  color: #fff;
+  border: none;
+  border-radius: var(--borderRadiusButton);
+  padding: 12px 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ashby-application-form-submit-button:hover,
+.ashby-job-board-back-to-all-jobs-button[data-variant="primary"]:hover {
+  background-color: var(--colorPrimary600);
+}
+
+/* Secondary/outline buttons harmonized with green */
+.ashby-job-board-back-to-all-jobs-button[data-variant="secondary"] {
+  background: transparent;
+  color: var(--colorPrimary900);
+  border: 1.5px solid var(--colorPrimary900);
+  border-radius: var(--borderRadiusButton);
+  padding: 10px 16px;
+  font-weight: 600;
+}
+
+/* Accessible focus */
+.ashby-application-form-submit-button:focus-visible,
+.ashby-job-board-back-to-all-jobs-button:focus-visible,
+.ashby-job-board-filter:focus-visible {
+  outline: 3px solid var(--colorPrimary600);
+  outline-offset: 2px;
+}
+
+/* Optional niceties */
+.ashby-job-posting-brief { margin-bottom: 12px; } /* tighter list spacing */
+a { color: #0F32BA; }
+a:hover { color: #0d2da6; }
